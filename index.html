@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulador Habitacional Avançado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TELA DE BOAS-VINDAS -->
+<div id="telaBoasVindas" class="tela-boas-vindas">
+  <div class="boas-container">
+    <h1>Bem-vindo ao Simulador Habitacional Avançado</h1>
+    <p>Prepare-se para descobrir o caminho até o seu novo lar 🏡</p>
+    <button id="btnEntrar">Entrar</button>
+  </div>
+</div>
+
+<div class="header">
+  <span id="titulo">Simulador Habitacional Avançado</span>
+
+  <div class="top-buttons">
+    <button id="toggleDark">🌙</button>
+    <button id="toggleLang">🌎</button>
+  </div>
+</div>
+
+<div class="container">
+
+<h2 id="preencha">Preencha seus dados</h2>
+
+<form id="formSimulador">
+  <div class="grupo">
+    <label id="lblNome">Nome completo</label>
+    <input type="text" id="nome" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblCPF">CPF</label>
+    <input type="text" id="cpf" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblTel">Telefone</label>
+    <input type="text" id="telefone" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblRenda">Renda bruta mensal (R$)</label>
+    <input type="text" id="renda" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblIR">Declarou imposto de renda?</label>
+    <select id="declarouIR">
+      <option value="sim">Sim</option>
+      <option value="nao">Não</option>
+    </select>
+  </div>
+
+  <div class="grupo">
+    <label id="lblValorImovel">Valor do imóvel pretendido (R$)</label>
+    <input type="text" id="valorImovel" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblEntrada">Valor de entrada (R$)</label>
+    <input type="text" id="entrada" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblCarro">Possui carro?</label>
+    <select id="carro">
+      <option value="sim">Sim</option>
+      <option value="nao">Não</option>
+    </select>
+  </div>
+
+  <div class="grupo">
+    <label id="lblImovelProprio">Possui imóvel próprio?</label>
+    <select id="imovelProprio">
+      <option value="sim">Sim</option>
+      <option value="nao">Não</option>
+    </select>
+  </div>
+
+  <div class="grupo">
+    <label id="lblPrazo">Prazo (meses)</label>
+    <input type="number" id="prazo" min="60" max="420" required />
+  </div>
+
+  <div class="grupo">
+    <label id="lblSistema">Tipo de sistema de amortização</label>
+    <select id="sistema">
+      <option value="price">PRICE</option>
+      <option value="sac">SAC</option>
+    </select>
+  </div>
+
+  <button type="submit" id="btnSimular">Simular</button>
+</form>
+
+<button id="btnPDF" class="btn-pdf">📄 Gerar PDF</button>
+
+<div id="resultado" class="resultado"></div>
+
+<div class="grafico-container">
+  <canvas id="graficoParcelas" height="150"></canvas>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
